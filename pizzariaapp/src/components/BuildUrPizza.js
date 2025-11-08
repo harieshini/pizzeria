@@ -28,7 +28,7 @@ function BuildUrPizza({ updateCartCount }) {
 
   const handleIngredientToggle = (ingredient) => {
     const isSelected = selectedIngredients.find(item => item.id === ingredient.id);
-    
+
     if (isSelected) {
       const updated = selectedIngredients.filter(item => item.id !== ingredient.id);
       setSelectedIngredients(updated);
@@ -89,44 +89,13 @@ function BuildUrPizza({ updateCartCount }) {
         ingredients from the list given below
       </p>
 
-      {message && <div className={message.includes('Error') || message.includes('Please') ? 'error-message' : 'success-message'}>{message}</div>}
+      {message && (
+        <div className={message.includes('Error') || message.includes('Please') ? 'error-message' : 'success-message'}>
+          {message}
+        </div>
+      )}
 
-      <div className="ingredients-list">
-        {ingredients.map(ingredient => {
-          const isSelected = selectedIngredients.find(item => item.id === ingredient.id);
-          
-          return (
-            <div key={ingredient.id} className="ingredient-item">
-              <div className="ingredient-info">
-                <img 
-                  src={ingredient.image} 
-                  alt={ingredient.tname} 
-                  className="ingredient-image"
-                />
-                <div className="ingredient-details">
-                  <h3>{ingredient.tname}</h3>
-                  <p className="ingredient-price">₹{ingredient.price}.00</p>
-                </div>
-              </div>
-              <div className="ingredient-action">
-                <input
-                  type="checkbox"
-                  checked={!!isSelected}
-                  onChange={() => handleIngredientToggle(ingredient)}
-                  className="ingredient-checkbox"
-                />
-                <button
-                  className={`add-btn ${isSelected ? 'selected' : ''}`}
-                  onClick={() => handleIngredientToggle(ingredient)}
-                >
-                  {isSelected ? '✓ Added' : 'Add'}
-                </button>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
+      {/* ✅ Total + Selected Section moved above ingredients */}
       <div className="total-section">
         <div className="selected-info">
           <p className="selected-count">Selected Ingredients: {selectedIngredients.length}</p>
@@ -144,6 +113,50 @@ function BuildUrPizza({ updateCartCount }) {
         >
           Build Ur Pizza
         </button>
+      </div>
+
+      {/* ✅ Ingredients in two columns */}
+      <div className="ingredients-list">
+        {ingredients.map(ingredient => {
+          const isSelected = selectedIngredients.find(item => item.id === ingredient.id);
+          return (
+            <div key={ingredient.id} className="ingredient-item">
+              <div className="ingredient-info">
+                <img 
+                  src={ingredient.image} 
+                  alt={ingredient.tname} 
+                  className="ingredient-image"
+                />
+                <div className="ingredient-details">
+                  <h3>{ingredient.tname}</h3>
+                  <p className="ingredient-price">₹{ingredient.price}.00</p>
+                </div>
+              </div>
+              <div className="ingredient-action">
+                {!isSelected ? (
+                  <button
+                    className="add-btn"
+                    onClick={() => handleIngredientToggle(ingredient)}
+                  >
+                    Add
+                  </button>
+                ) : (
+                  <>
+                    <button className="add-btn selected" disabled>
+                      ✓ Added
+                    </button>
+                    <button
+                      className="remove-btn"
+                      onClick={() => handleIngredientToggle(ingredient)}
+                    >
+                      Remove
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

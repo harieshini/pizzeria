@@ -4,9 +4,7 @@ import './Home.css';
 function Home() {
   return (
     <div className="home-container">
-      <section className="hero-section">
-        <h1 className="hero-title">Our story</h1>
-      </section>
+      <h1 className="hero-title">Our Story</h1>
 
       <section className="story-section">
         <p className="story-text">

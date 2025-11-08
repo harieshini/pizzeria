@@ -52,8 +52,9 @@ function App() {
         </Routes>
 
         <footer className="footer">
-          <p>Copyrights @ 2017 Pizzeria . All rights reserved</p>
-        </footer>
+  <p>Copyright © {new Date().getFullYear()} Pizzeria. All rights reserved.</p>
+</footer>
+
       </div>
     </Router>
   );

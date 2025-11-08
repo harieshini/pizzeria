@@ -4,21 +4,13 @@
   padding: 20px;
 }
 
-/* Hero Section */
-.hero-section {
-  text-align: center;
-  padding: 60px 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border-radius: 10px;
-  margin-bottom: 40px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-}
-
+/* Removed hero-section box */
 .hero-title {
+  text-align: center;
   font-size: 48px;
   font-weight: bold;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  color: black;
+  margin: 40px 0; /* spacing around title */
 }
 
 /* Story Section */
