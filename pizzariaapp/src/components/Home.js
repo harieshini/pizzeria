@@ -69,7 +69,7 @@ function Home() {
         <div className="delivery-content">
           <div className="delivery-image">
             <img 
-              src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png" 
+              src="https://media.istockphoto.com/id/1139946442/vector/pizza-delivery.jpg?s=612x612&w=0&k=20&c=quka93cR5iKM0RgbtzdvOrLg9ZuOvHJSdSlNWvRkq5A=" 
               alt="Timer"
               className="timer-icon"
             />

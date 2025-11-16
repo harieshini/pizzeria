@@ -22,7 +22,7 @@
   max-width: 800px;
 }
 
-/* ✅ 2 columns by default, auto-adjusting grid */
+
 .pizzas-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -145,7 +145,6 @@
   transform: translateY(0);
 }
 
-/* ✅ Responsive adjustments */
 @media (max-width: 992px) {
   .pizzas-grid {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
